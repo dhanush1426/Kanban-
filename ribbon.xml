@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<RibbonBar BuiltinTheme="3"
+           Font="FaceName:Segoe UI semibold; FontCharSet:ansi!; TextSize:12">
+  <RibbonItems>
+    <Categories>
+      <Category Text="Kanban" Enabled="true" Tag="Home" Visible="true">
+        <Panel Text="Tabs" PictureName="TabsSmall!" Enabled="true" Tag="Tabs" Visible="true">
+          <LargeButton Text="History"
+                       PictureName="HistoryBig!"
+                       DefaultCommand="true"
+                       Enabled="true"
+                       PowerTipText="History"
+                       PowerTipDescription="Recent operations"
+                       Shortcut="Ctrl+Shift+H"
+                       Tag="History"
+                       Visible="true"
+                       Clicked="ue_buttonhistoryclicked">
+            <Menu>
+              <Item Text="Sprint Master"
+                    PictureName="Run!"
+                    Tag="Sprints"
+                    Visible="true"
+                    Clicked="ue_menuitemclicked"/>
+              <Item Text="Users Master"
+                    PictureName="EmployeeSmall!"
+                    Tag="Users"
+                    Visible="true"
+                    Clicked="ue_menuitemclicked"/>
+              <Item Text="Kanban Board"
+                    PictureName="TasksSmall!"
+                    Tag="Kanban"
+                    Visible="true"
+                    Clicked="ue_menuitemclicked"/>
+              <Item Text="Backlog Screen"
+                    PictureName="ReportsSmall!"
+                    Tag="Backlog"
+                    Visible="true"
+                    Clicked="ue_menuitemclicked"/>
+              <Item Text="Report Screen"
+                    PictureName="ChartSmall!"
+                    Tag="Report"
+                    Visible="true"
+                    Clicked="ue_menuitemclicked"/>
+            </Menu>
+          </LargeButton>
+        </Panel>
+        <Panel Text="Master Screens" PictureName="BoardSmall!" Enabled="true" Tag="MasterPanel" Visible="true">
+          <LargeButton Text="Sprints"
+                       PictureName="Run!"
+                       Tag="Sprints"
+                       Clicked="ue_menusprintclicked"/>
+          <LargeButton Text="Users"
+                       PictureName="EmployeeBig!"
+                       Tag="Users"
+                       Clicked="ue_menuusersclicked"/>
+        </Panel>
+        <Panel Text="Board Management" PictureName="TasksSmall!" Enabled="true" Tag="BoardPanel" Visible="true">
+          <LargeButton Text="Kanban"
+                       PictureName="TasksBig!"
+                       Tag="Kanban"
+                       Clicked="ue_menukanbanclicked"/>
+          <LargeButton Text="Backlogs"
+                       PictureName="ReportsBig!"
+                       Tag="Backlogs"
+                       Clicked="ue_menubacklogclicked"/>
+          <LargeButton Text="Reports"
+                       PictureName="ChartBig!"
+                       Tag="Reports"
+                       Clicked="ue_menureportclicked"/>
+        </Panel>
+        <Panel  Enabled="true" Tag="BoardPanel" Visible="true">
+          <SmallButton Text="Close All"
+                         PictureName="CloseAllSmall!"
+                         Shortcut="Ctrl+Shift+C"
+                         Tag="CloseAll"
+                         Clicked="ue_smallbuttonclicked"/>
+          <SmallButton Text="Close"
+                         PictureName="CloseSmall!"
+                         Tag="Close"
+                         Clicked="ue_smallbuttonclicked"/>
+        </Panel>
+                    <Panel Text="Session" Enabled="true" Tag="SessionPanel" Visible="true">
+<SmallButton Text=""
+                       Tag="LoggedUser"
+                       Enabled="false"
+                       Visible="true"/>
+<SmallButton Text="Logout"
+                       PictureName="CloseSmall!"
+                       Tag="Logout"
+                       Clicked="ue_logoutclicked"
+                       Visible="true"/>
+</Panel>
+      </Category>
+      <Category Text="Reports" Enabled="true" Tag="Reports" Visible="true" >
+        <Panel Enabled="true" Text="Export Report">
+          <LargeButton Text="Excel" 
+          	PictureName="CreateForeignKey1!" 
+          	Clicked="ue_printexcel"/>
+          <LargeButton Text="PDF" 
+          	PictureName="ReportsBig!" 
+          	Clicked="ue_printpdf"/>
+        </Panel>
+        <Panel  Enabled="true" Text="Actions " Tag="BoardPanel" Visible="true">
+          <SmallButton Text="Close All"
+                         PictureName="CloseAllSmall!"
+                         Shortcut="Ctrl+Shift+C"
+                         Tag="CloseAll"
+                         Clicked="ue_smallbuttonclicked"/>
+          <SmallButton Text="Close"
+                         PictureName="CloseSmall!"
+                         Tag="Close"
+                         Clicked="ue_smallbuttonclicked"/>
+        </Panel>
+
+      </Category>
+    </Categories>
+  </RibbonItems>
+</RibbonBar>

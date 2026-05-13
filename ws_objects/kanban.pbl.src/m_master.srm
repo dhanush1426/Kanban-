@@ -1,0 +1,297 @@
+﻿$PBExportHeader$m_master.srm
+forward
+global type m_master from menu
+end type
+type m_sprint from menu within m_master
+end type
+type m_sprints from menu within m_sprint
+end type
+type m_users from menu within m_sprint
+end type
+type m_sprint from menu within m_master
+m_sprints m_sprints
+m_users m_users
+end type
+type m_board from menu within m_master
+end type
+type m_kanban from menu within m_board
+end type
+type m_backlog from menu within m_board
+end type
+type m_board from menu within m_master
+m_kanban m_kanban
+m_backlog m_backlog
+end type
+type m_reports from menu within m_master
+end type
+global type m_master from menu
+m_sprint m_sprint
+m_board m_board
+m_reports m_reports
+end type
+end forward
+
+global type m_master from menu
+m_sprint m_sprint
+m_board m_board
+m_reports m_reports
+end type
+global m_master m_master
+
+on m_master.create
+m_master=this
+call super::create
+this.text = "m_master"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+this.m_sprint=create m_sprint
+this.m_board=create m_board
+this.m_reports=create m_reports
+this.Item[UpperBound(this.Item)+1]=this.m_sprint
+this.Item[UpperBound(this.Item)+1]=this.m_board
+this.Item[UpperBound(this.Item)+1]=this.m_reports
+end on
+
+on m_master.destroy
+call super::destroy
+destroy(this.m_sprint)
+destroy(this.m_board)
+destroy(this.m_reports)
+end on
+
+type m_sprint from menu within m_master
+m_sprints m_sprints
+m_users m_users
+end type
+
+on m_sprint.create
+call super::create
+this.text = "Masters"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+this.m_sprints=create m_sprints
+this.m_users=create m_users
+this.Item[UpperBound(this.Item)+1]=this.m_sprints
+this.Item[UpperBound(this.Item)+1]=this.m_users
+end on
+
+on m_sprint.destroy
+call super::destroy
+destroy(this.m_sprints)
+destroy(this.m_users)
+end on
+
+type m_sprints from menu within m_sprint
+end type
+
+on m_sprints.create
+call super::create
+this.text = "Sprints"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+this.buttonimagesize = 1
+this.buttonimage = "Application!"
+end on
+
+on m_sprints.destroy
+call super::destroy
+end on
+
+event clicked;OpenSheet(w_sprint_master, w_main, 0, Original!)
+end event
+
+type m_users from menu within m_sprint
+end type
+
+on m_users.create
+call super::create
+this.text = "Users"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+end on
+
+on m_users.destroy
+call super::destroy
+end on
+
+event clicked;OpenSheet(w_users, w_main, 0, Original!)
+end event
+
+type m_board from menu within m_master
+m_kanban m_kanban
+m_backlog m_backlog
+end type
+
+on m_board.create
+call super::create
+this.text = "Board"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+this.m_kanban=create m_kanban
+this.m_backlog=create m_backlog
+this.Item[UpperBound(this.Item)+1]=this.m_kanban
+this.Item[UpperBound(this.Item)+1]=this.m_backlog
+end on
+
+on m_board.destroy
+call super::destroy
+destroy(this.m_kanban)
+destroy(this.m_backlog)
+end on
+
+type m_kanban from menu within m_board
+end type
+
+on m_kanban.create
+call super::create
+this.text = "Kanban"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+end on
+
+on m_kanban.destroy
+call super::destroy
+end on
+
+event clicked;//Open(w_kanban)
+OpenSheet(w_kanban, w_main, 0, Original!)
+end event
+
+type m_backlog from menu within m_board
+end type
+
+on m_backlog.create
+call super::create
+this.text = "Backlog"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+end on
+
+on m_backlog.destroy
+call super::destroy
+end on
+
+event clicked;OpenSheet(w_backlog, w_main, 0, Original!)
+end event
+
+type m_reports from menu within m_master
+end type
+
+event clicked;OpenSheet(w_reports, w_main, 0, Original!)
+end event
+
+on m_reports.create
+call super::create
+this.text = "Reports"
+this.menutextcolor = 134217735
+this.menubackcolor = 134217732
+this.menuhighlightcolor = 134217741
+this.textsize = 8
+this.weight = 400
+this.facename = "Tahoma"
+this.titlebackcolor = 134217730
+this.bitmapbackcolor = 12632256
+this.menubitmaps = true
+this.titlegradient = true
+this.toolbartextcolor = 134217746
+this.toolbarbackcolor = 67108864
+this.toolbarhighlightcolor = 134217741
+this.toolbargradient = true
+this.bitmapgradient = true
+end on
+
+on m_reports.destroy
+call super::destroy
+end on
+
